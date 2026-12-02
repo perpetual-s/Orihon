@@ -1,0 +1,20 @@
+// Who signs the app, and under which bundle identifier.
+//
+// Simulator builds need nothing here: project.yml signs them ad hoc.
+//
+// To run Orihon on your own iPhone, create a file named Signing.local.xcconfig beside this one
+// (git ignores it) with your Apple developer team and a bundle identifier of your own:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//     PRODUCT_BUNDLE_IDENTIFIER = com.example.orihon
+//
+// The identifier has to be yours: Apple registers a bundle identifier to one team, and the one
+// below belongs to the project's own.
+//
+// Keep both values the same from then on. The key to locked folders is kept in the Keychain,
+// which belongs to the team that signed the app: a build signed by another team cannot read
+// what an earlier build locked (docs/design.md, "Lock").
+
+PRODUCT_BUNDLE_IDENTIFIER = app.orihon.reader
+
+#include? "Signing.local.xcconfig"

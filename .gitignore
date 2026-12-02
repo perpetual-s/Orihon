@@ -1,0 +1,26 @@
+.DS_Store
+
+# Xcode (the project is generated from project.yml)
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Local signing: your team and bundle identifier, read by Signing.xcconfig
+Signing.local.xcconfig
+
+# Generated synthetic manga for manual testing
+SampleLibrary/
+ScaleLibrary/
+
+# Local agent state and instructions
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.md
+AGENTS.md
+CLAUDE.local.md

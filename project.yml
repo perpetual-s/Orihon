@@ -1,0 +1,89 @@
+name: Orihon
+
+options:
+  deploymentTarget:
+    iOS: "27.1"
+  createIntermediateGroups: true
+  # English is the source text; App/Localizable.xcstrings and App/InfoPlist.xcstrings hold
+  # Korean, Japanese and Simplified and Traditional Chinese (docs/localization-glossary.md).
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # The compiler lists the strings the code localizes, which is what keeps the catalogs in
+    # step with the code (`xcrun xcstringstool sync`, see Scripts/check-localization.py).
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+packages:
+  OrihonCore:
+    path: Packages/OrihonCore
+  OrihonVault:
+    path: Packages/OrihonVault
+
+targets:
+  Orihon:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: OrihonCore
+      - package: OrihonVault
+    # The bundle identifier and, for a device, the signing team: Signing.xcconfig, which reads
+    # an uncommitted Signing.local.xcconfig when there is one. They are not set below, where
+    # they would override the file.
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Orihon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Finder file sharing: the Documents folder shows up under the iPhone in Finder.
+        # LSSupportsOpeningDocumentsInPlace is deliberately absent. With it, Documents also
+        # appears in the Files app, and a folder browsed there before it is locked leaves its
+        # name in the system search index, which the app cannot erase (see docs/design.md).
+        UIFileSharingEnabled: true
+        NSFaceIDUsageDescription: Orihon uses Face ID to open your locked folders.
+        # Paper, or ink in dark appearance, so a dark launch does not flash white.
+        UILaunchScreen:
+          UIColorName: AppBackground
+        # All orientations and no UIRequiresFullScreen, so the app fills the
+        # iPhone Duo's inner screen and follows the fold.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Simulator builds are signed ad hoc under a fixed placeholder team, so they do not
+        # depend on whose Apple account is signed in to Xcode. The Keychain scopes items by
+        # team, and the vault's key lives there: without all three settings, signing in or
+        # out of Xcode changes the team and strands the simulator's locked folders.
+        "CODE_SIGN_STYLE[sdk=iphonesimulator*]": Manual
+        "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+        "DEVELOPMENT_TEAM[sdk=iphonesimulator*]": FAKETEAMID
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
+
+schemes:
+  Orihon:
+    build:
+      targets:
+        Orihon: all
+    run:
+      config: Debug
